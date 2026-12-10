@@ -1,0 +1,41 @@
+ID;Módulo;Cenário;Pré-condição;Passos;Resultado esperado;Prioridade;Plataforma;Status
+CT01;Cartão físico;Exibir tela de nome social após Nome completo;Usuário novo de cartão físico;Iniciar onboarding, preencher "Nome completo" e tocar em "Avançar";Abre "Você tem um nome social?" com texto de opcional, campo "Nome social" e botão "Avançar";Alta;iOS/Android;Não executado
+CT02;Cartão físico;Ordem do fluxo;Usuário novo de cartão físico;Percorrer o fluxo completo;Ordem: Nome completo > Nome social > etapa seguinte; demais telas inalteradas;Alta;iOS/Android;Não executado
+CT03;Cartão físico;Avançar com nome social preenchido;Estar na tela de nome social;Informar "Karla" e tocar em "Avançar";Avança sem erro;Alta;iOS/Android;Não executado
+CT04;Cartão físico;Avançar sem preencher (opcional);Estar na tela de nome social;Deixar vazio e tocar em "Avançar";Avança sem bloqueio nem mensagem de erro;Alta;iOS/Android;Não executado
+CT05;Cartão físico;Campo somente com espaços;Estar na tela de nome social;Digitar só espaços e avançar;Avança; tratado como vazio;Média;iOS/Android;Não executado
+CT06;Cartão físico;Botão voltar;Estar na tela de nome social;Tocar em "<";Volta para "Nome completo" com o dado mantido;Média;iOS/Android;Não executado
+CT07;Cartão físico;Persistência do valor ao voltar;Estar na tela de nome social;Preencher, voltar e avançar de novo;Valor digitado continua no campo;Média;iOS/Android;Não executado
+CT08;Cartão físico;Barra de progresso;Estar na tela de nome social;Observar a barra de progresso;Reflete a nova etapa corretamente;Baixa;iOS/Android;Não executado
+CT09;Cartão virtual;Posição da tela de nome social;Usuário novo de cartão virtual com dados pré-cadastrados;Iniciar onboarding virtual e avançar a partir da tela de dados pré-cadastrados;Tela de nome social aparece antes do cadastro de usuário;Alta;iOS/Android;Não executado
+CT10;Cartão virtual;Nome completo vindo da base;Usuário novo de cartão virtual;Verificar a tela de dados pré-cadastrados;Nome completo vem da base e não é solicitado novamente;Alta;iOS/Android;Não executado
+CT11;Cartão virtual;Avançar com nome social preenchido;Estar na tela de nome social;Preencher e avançar;Segue para o cadastro de usuário;Alta;iOS/Android;Não executado
+CT12;Cartão virtual;Avançar sem preencher;Estar na tela de nome social;Avançar sem preencher;Segue sem bloqueio;Alta;iOS/Android;Não executado
+CT13;Cartão virtual;Voltar e manter valor;Estar na tela de nome social;Preencher, voltar e avançar novamente;Valor mantido;Média;iOS/Android;Não executado
+CT14;Validações;Caracteres acentuados e especiais de nome;Estar na tela de nome social;Digitar "João", "Conceição", "D'Ávila";Aceitos;Média;iOS/Android;Não executado
+CT15;Validações;Números, símbolos e emoji;Estar na tela de nome social;Digitar números, símbolos e emoji;Comportamento conforme definição (a confirmar com PO);Média;iOS/Android;Não executado
+CT16;Validações;Limite de caracteres;Estar na tela de nome social;Digitar além do limite e colar texto longo;Limite respeitado (valor a confirmar);Média;iOS/Android;Não executado
+CT17;Validações;Teclado e layout;Estar na tela de nome social;Abrir a tela com teclado ativo;Campo e botão "Avançar" visíveis, sem sobreposição;Média;iOS/Android;Não executado
+CT18;Mensagem final;Com nome social;Completo "Maria da Silva" e social "Karla Souza";Concluir onboarding;"Tudo certo, Karla!";Alta;iOS/Android;Não executado
+CT19;Mensagem final;Sem nome social;Completo "Maria da Silva", sem social;Concluir onboarding;"Tudo certo, Maria!";Alta;iOS/Android;Não executado
+CT20;Mensagem final;Nome social com um só nome;Social "Karla";Concluir onboarding;"Tudo certo, Karla!";Média;iOS/Android;Não executado
+CT21;Mensagem final;Espaços extras;Social "  Karla   Souza";Concluir onboarding;"Tudo certo, Karla!" sem espaços extras;Média;iOS/Android;Não executado
+CT22;Mensagem final;Capitalização;Social "karla";Concluir onboarding;Capitalização conforme definição (a confirmar com PO);Baixa;iOS/Android;Não executado
+CT23;Mensagem final;Botão Acessar minha carteira;Estar na tela final;Tocar em "Acessar minha carteira";Abre a home normalmente;Alta;iOS/Android;Não executado
+CT24;Mensagem final;Mensagem final no cartão virtual;Usuário de cartão virtual;Repetir CT18 e CT19;Mesmos resultados;Alta;iOS/Android;Não executado
+CT25;Meus Dados;Exibição com nome social;Usuário com nome social cadastrado;Abrir Meus Dados;Campo exibido com o valor, junto aos demais dados editáveis;Alta;iOS/Android;Não executado
+CT26;Meus Dados;Exibição sem nome social;Usuário sem nome social;Abrir Meus Dados;Campo vazio e editável;Alta;iOS/Android;Não executado
+CT27;Meus Dados;Editar nome social;Estar em Meus Dados;Alterar valor e tocar em "Atualizar meus dados";Mensagem de sucesso; novo valor ao reabrir;Alta;iOS/Android;Não executado
+CT28;Meus Dados;Incluir nome social depois;Usuário que pulou o campo no onboarding;Preencher em Meus Dados e salvar;Valor salvo;Alta;iOS/Android;Não executado
+CT29;Meus Dados;Remover nome social;Usuário com nome social;Apagar o campo e salvar;Nome social removido;Média;iOS/Android;Não executado
+CT30;Meus Dados;Alterar outro campo preservando nome social;Usuário com nome social;Alterar só o e-mail e salvar;Nome social preservado;Média;iOS/Android;Não executado
+CT31;Meus Dados;Validações na edição;Estar em Meus Dados;Aplicar CT14 a CT16;Mesmas regras do onboarding;Média;iOS/Android;Não executado
+CT32;Meus Dados;Falha de rede ao salvar;Estar em Meus Dados;Ativar modo avião e salvar;Mensagem de erro; valor digitado mantido;Média;iOS/Android;Não executado
+CT33;Meus Dados;Cabeçalho Titular inalterado;Estar em Meus Dados;Alterar nome social e ver o cabeçalho;"Titular" não muda (a confirmar com PO);Média;iOS/Android;Não executado
+CT34;App/Regressão;Saudações após edição;Nome social editado;Observar saudações na Wallet;Uso do novo nome (escopo a confirmar com PO);Baixa;iOS/Android;Não executado
+CT35;App/Regressão;Plataformas e tamanhos de tela;App instalado;Executar em iOS e Android, telas pequenas e grandes;Layout correto;Média;iOS/Android;Não executado
+CT36;App/Regressão;Acessibilidade;VoiceOver/TalkBack ativo;Navegar até o campo;Lê o rótulo "Nome social" e a indicação de opcional;Média;iOS/Android;Não executado
+CT37;App/Regressão;Persistência após login;Nome social salvo;Fazer logout/login ou reinstalar o app;Nome social persiste;Alta;iOS/Android;Não executado
+CT38;App/Regressão;Interrupção do onboarding;Estar na tela de nome social;Fechar o app e reabrir;Fluxo retomado sem perda de dados;Média;iOS/Android;Não executado
+CT39;App/Regressão;Regressão dos fluxos de onboarding;Usuários novos;Rodar os demais fluxos de onboarding;Sem regressão;Alta;iOS/Android;Não executado
+CT40;App/Regressão;Usuários existentes;Usuário antigo;Logar e abrir Meus Dados;Campo vazio e editável;Média;iOS/Android;Não executado
